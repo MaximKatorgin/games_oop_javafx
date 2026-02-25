@@ -21,6 +21,14 @@ public final class Logic {
     }
 
     private boolean free(Cell[] steps) throws OccupiedCellException {
+        for (int i = 0; i < index; i++) {
+            Cell figurePosition = figures[i].position();
+            for (Cell step : steps) {
+                if (step.equals(figurePosition)) {
+                    throw new OccupiedCellException();
+                }
+            }
+        }
         return true;
     }
 
