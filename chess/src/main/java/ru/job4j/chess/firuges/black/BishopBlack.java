@@ -27,11 +27,12 @@ public class BishopBlack implements Figure {
         Cell[] steps = new Cell[size];
         int deltaX = dest.getX() > position.getX() ? 1 : -1;
         int deltaY = dest.getY() > position.getY() ? 1 : -1;
+        int x = this.position.getX();
+        int y = this.position.getY();
         for (int index = 0; index < size; index++) {
-            Cell step = Cell.findBy(
-                    position.getX() + (index + 1) * deltaX,
-                    position.getY() + (index + 1) * deltaY
-            );
+            x = x + deltaX;
+            y = y + deltaY;
+            Cell step = Cell.findBy(x, y);
             steps[index] = step;
         }
         return steps;
@@ -39,8 +40,7 @@ public class BishopBlack implements Figure {
     }
 
     public boolean isDiagonal(Cell source, Cell dest) {
-        return source.getX() + source.getY() == dest.getY() + dest.getX()
-                || Math.abs(source.getX() - source.getY()) == Math.abs(dest.getX() - dest.getY());
+        return Math.abs(source.getX() - dest.getX()) == Math.abs(source.getY() - dest.getY());
     }
 
     @Override
